@@ -9,9 +9,10 @@ else
 $(error Docker Compose not found)
 endif
 
-DATA_ROOT = /home/$(USER)/data
-WP_DATA = $(DATA_ROOT)/wordpress
-DB_DATA = $(DATA_ROOT)/mariadb
+include srcs/.env
+
+WP_DATA = $(WORDPRESS_DATA_PATH)
+DB_DATA = $(MARIADB_DATA_PATH)
 
 all: up
 
